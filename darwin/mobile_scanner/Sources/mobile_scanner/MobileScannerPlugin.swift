@@ -241,7 +241,7 @@ public class MobileScannerPlugin: NSObject, FlutterPlugin, FlutterStreamHandler,
     }
 
     var nextScanTime = 0.0
-    var tileGrid = 0
+    var tilesPerSide = 0
     var imagesCurrentlyBeingProcessed = false
     
     // Gets called when a new image is added to the buffer
@@ -283,7 +283,7 @@ public class MobileScannerPlugin: NSObject, FlutterPlugin, FlutterStreamHandler,
                 
                 let imageRequestHandler = VNImageRequestHandler(cgImage: currentImage)
 
-                if self.tileGrid > 1 && self.scanWindow == nil {
+                if self.tilesPerSide > 1 && self.scanWindow == nil {
                     self.detectTiled(imageRequestHandler: imageRequestHandler, image: currentImage)
                     return
                 }
@@ -379,7 +379,7 @@ public class MobileScannerPlugin: NSObject, FlutterPlugin, FlutterStreamHandler,
     
     private func detectTiled(imageRequestHandler: VNImageRequestHandler, image: CGImage) {
         defer { imagesCurrentlyBeingProcessed = false }
-        let grid = tileGrid
+        let grid = tilesPerSide
         let side = 2.0 / Double(grid + 1)
         var regions: [CGRect] = [CGRect(x: 0, y: 0, width: 1, height: 1)]
         for row in 0..<grid {
@@ -544,7 +544,7 @@ public class MobileScannerPlugin: NSObject, FlutterPlugin, FlutterStreamHandler,
         MobileScannerPlugin.returnImage = argReader.bool(key: "returnImage") ?? false
 
         timeoutSeconds = Double(timeoutMs) / 1000.0
-        tileGrid = argReader.int(key: "tileGrid") ?? 0
+        tilesPerSide = argReader.int(key: "tilesPerSide") ?? 0
         let cameraResolution = (call.arguments as? [String: Any])?["cameraResolution"] as? [Int]
         detectionSpeed = DetectionSpeed(rawValue: speed)!
 
