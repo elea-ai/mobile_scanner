@@ -610,7 +610,7 @@ public class MobileScannerPlugin: NSObject, FlutterPlugin, FlutterStreamHandler,
             return
         }
         let wantsUltraHighDefinition = (cameraResolution.flatMap { $0.max() } ?? 0) >= 3840
-        if wantsUltraHighDefinition && captureSession!.canSetSessionPreset(.hd4K3840x2160) {
+        if #available(macOS 10.15, *), wantsUltraHighDefinition && captureSession!.canSetSessionPreset(.hd4K3840x2160) {
             captureSession!.sessionPreset = .hd4K3840x2160
         } else {
             captureSession!.sessionPreset = .high
